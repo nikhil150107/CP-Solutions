@@ -278,6 +278,7 @@ int mergesort(int low, int high, vector<int> &a)
     cnt += merge(low, mid, high, a);
     return cnt;
 }
+vector<int> pos_in_b(200005);
 void solve()
 {
     int n;
@@ -303,11 +304,41 @@ void solve()
         return;
     }
 
-    int ainv = mergesort(0, n - 1, a);
-    int binv = mergesort(0, n - 1, b);
-    // dbg(ainv);
-    // dbg(binv);
-    if (abs(ainv - binv) % 2 == 0)
+    // int ainv = mergesort(0, n - 1, a);
+    // int binv = mergesort(0, n - 1, b);
+    // // dbg(ainv);
+    // // dbg(binv);
+    // if (abs(ainv - binv) % 2 == 0)
+    // {
+    //     cout << "YES";
+    // }
+    // else
+    // {
+    //     cout << "NO";
+    // }
+
+    for (int i = 0; i < n; i++)
+    {
+        pos_in_b[b[i]] = i;
+    }
+
+    vector<bool> vis(n + 1, false);
+    int cycle = 0;
+    for (int i = 0; i < n; i++)
+    {
+
+        if (!vis[i])
+        {
+            cycle++;
+            int curr = i;
+            while (!vis[curr])
+            {
+                vis[curr] = true;
+                curr = pos_in_b[a[curr]];
+            }
+        }
+    }
+    if ((n - cycle) % 2 == 0)
     {
         cout << "YES";
     }
