@@ -275,7 +275,6 @@ Gloden Rules:-
 solutions are simple
 proofs are simple
 implementations are simple
-simple
 */
 
 //----------------- Main Function -------------------
