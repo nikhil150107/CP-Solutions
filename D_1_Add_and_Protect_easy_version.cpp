@@ -268,7 +268,7 @@ void solve()
 
      simply ye kar raha hu ki x(max sum) me kitna minimum substract karu ki vo g ka mulitply ho jaye
 
-     that will be your ans
+     that will be your
 
 
     */
