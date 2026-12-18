@@ -238,21 +238,23 @@ void solve()
     {
         cin >> a[i];
     }
-    vector<pair<int, int>> p;
+    vector<pair<int, int>> p, rp;
     for (int i = 0; i < n; i++)
     {
         cin >> b[i];
         total += abs(a[i] - b[i]);
         p.push_back({min(a[i], b[i]), max(a[i], b[i])});
+        rp.push_back({max(a[i], b[i]), min(a[i], b[i])});
     }
-    dbg(total);
+    // dbg(total);
     sort(p.begin(), p.end());
-    for (auto it : p)
-    {
-        cout << it.ff << " " << it.ss << endl;
-    }
-
-    cout << total + 2 * (p[p.size() - 1].ff - p[0].ss);
+    sort(rp.begin(), rp.end());
+    int maxa = p[p.size() - 1].ff;
+    int mina = rp[0].ff;
+    // dbg(maxa);
+    // dbg(mina);
+    // cout << total + 2 * (maxa - mina) << endl;
+    cout << total + 2 * max(0LL, (maxa - mina));
 }
 
 /*
