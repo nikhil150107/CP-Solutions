@@ -244,6 +244,7 @@ void solve()
     (xj-xi)+hj<=hi
 
     xj+hj<=xi+hi
+
     */
 
     int mn = a[n - 1];
